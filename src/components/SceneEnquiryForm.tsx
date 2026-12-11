@@ -194,12 +194,14 @@ export default function SceneEnquiryForm() {
               <label className="mb-1.5 block font-mono text-[11px] font-semibold tracking-[0.12em] text-adko-muted uppercase">
                 Optional Reference Upload (Script excerpt, still, or moodboard)
               </label>
-              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-dashed border-adko-ink/25 bg-adko-bg px-4 py-3 text-xs text-adko-ink transition-colors hover:border-adko-black hover:bg-adko-sand">
-                <span className="inline-flex items-center gap-2">
-                  <Upload className="h-4 w-4 text-adko-dark" />
-                  {fileName ? fileName : "Attach PDF, PNG, JPG, or MP4 reference"}
+              <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-adko-ink/25 bg-adko-bg px-4 py-3 text-xs text-adko-ink transition-colors hover:border-adko-black hover:bg-adko-sand">
+                <span className="inline-flex min-w-0 flex-1 items-center gap-2">
+                  <Upload className="h-4 w-4 shrink-0 text-adko-dark" />
+                  <span className="truncate">
+                    {fileName ? fileName : "Attach PDF, PNG, JPG, or MP4 reference"}
+                  </span>
                 </span>
-                <span className="rounded-full bg-adko-white px-3 py-1 font-mono text-[10px] font-bold uppercase text-adko-black">
+                <span className="shrink-0 rounded-full bg-adko-white px-3 py-1 font-mono text-[10px] font-bold uppercase text-adko-black">
                   Browse
                 </span>
                 <input

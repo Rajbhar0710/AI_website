@@ -9,6 +9,7 @@ import WorkShowcase from "@/components/WorkShowcase";
 import FaqAccordion from "@/components/FaqAccordion";
 import SceneEnquiryForm from "@/components/SceneEnquiryForm";
 import Footer from "@/components/Footer";
+import ScrollReveal from "@/components/ScrollReveal";
 import { ABOUT_COPY, APPROACH_STAGES } from "@/data/studioContent";
 
 export default function HomePage() {
@@ -21,8 +22,8 @@ export default function HomePage() {
         <HeroShowreel />
 
         {/* 2. WHAT WE DO */}
-        <section id="about" className="border-t border-adko-ink/10 bg-adko-white py-24 lg:py-32">
-          <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:items-end lg:px-10">
+        <section id="about" className="border-t border-adko-ink/10 bg-adko-bg py-24 lg:py-32">
+          <ScrollReveal className="mx-auto grid max-w-[1320px] grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:items-end lg:px-10">
             <div className="lg:col-span-7">
               <p className="font-mono text-xs font-semibold tracking-[0.2em] text-adko-muted uppercase">
                 What We Do · Filmmaker-Led Partner
@@ -47,16 +48,16 @@ export default function HomePage() {
                 <ArrowUpRight className="h-4 w-4 text-adko-gold" />
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* 3. CONTINUOUS HORIZONTAL MARQUEE STRIP */}
         <MarqueeStrip />
 
         {/* 4. FEATURE FILM HOOK + BEFORE / AFTER CURIOSITY TRIGGER */}
-        <section className="bg-adko-bg py-24 lg:py-32">
+        <section className="bg-adko-white py-24 lg:py-32">
           <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-            <div className="mb-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+            <ScrollReveal className="mb-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <p className="font-mono text-xs font-semibold tracking-[0.2em] text-adko-muted uppercase">
                   Feature Film Hook · Live-Action Integration
@@ -80,15 +81,17 @@ export default function HomePage() {
                   <ArrowUpRight className="h-4 w-4 text-adko-gold" />
                 </Link>
               </div>
-            </div>
+            </ScrollReveal>
 
-            <BeforeAfterWipe />
+            <ScrollReveal delayMs={120}>
+              <BeforeAfterWipe />
+            </ScrollReveal>
           </div>
         </section>
 
         {/* 5. THE HYBRID ADVANTAGE */}
         <section className="border-t border-adko-ink/10 bg-adko-sand py-20">
-          <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
+          <ScrollReveal className="mx-auto max-w-[1320px] px-6 lg:px-10">
             <div className="rounded-3xl bg-adko-dark p-8 text-adko-white shadow-xl sm:p-12 lg:p-16">
               <p className="font-mono text-xs font-semibold tracking-[0.2em] text-adko-gold uppercase">
                 The Hybrid Advantage
@@ -103,7 +106,7 @@ export default function HomePage() {
                 making practical production decisions.
               </p>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* 6. OUR SERVICES (EXACT ORDER 01-10) */}
@@ -118,7 +121,7 @@ export default function HomePage() {
           className="border-t border-adko-ink/10 bg-adko-sand py-24 lg:py-32"
         >
           <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-            <div className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+            <ScrollReveal className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <p className="font-mono text-xs font-semibold tracking-[0.2em] text-adko-muted uppercase">
                   How We Work · From First Conversation to Final Frame
@@ -131,24 +134,23 @@ export default function HomePage() {
                 Every project follows a creative and technical process shaped around its needs. We
                 do not force every brief into the same AI workflow.
               </p>
-            </div>
+            </ScrollReveal>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {APPROACH_STAGES.map((item) => (
-                <div
-                  key={item.stage}
-                  className="rounded-2xl border border-adko-ink/10 bg-adko-white p-6 transition-all hover:border-adko-amber"
-                >
-                  <span className="inline-block rounded-full bg-adko-gold px-3 py-0.5 font-mono text-[11px] font-bold tracking-[0.14em] text-adko-black">
-                    STAGE {item.stage}
-                  </span>
-                  <h3 className="mt-4 font-display text-2xl uppercase tracking-wide text-adko-black">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-adko-ink/75">
-                    {item.description}
-                  </p>
-                </div>
+              {APPROACH_STAGES.map((item, idx) => (
+                <ScrollReveal key={item.stage} delayMs={idx * 55}>
+                  <div className="h-full rounded-2xl border border-adko-ink/10 bg-adko-white p-6 transition-all hover:border-adko-amber">
+                    <span className="inline-block rounded-full bg-adko-gold px-3 py-0.5 font-mono text-[11px] font-bold tracking-[0.14em] text-adko-black">
+                      STAGE {item.stage}
+                    </span>
+                    <h3 className="mt-4 font-display text-2xl uppercase tracking-wide text-adko-black">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-adko-ink/75">
+                      {item.description}
+                    </p>
+                  </div>
+                </ScrollReveal>
               ))}
             </div>
 

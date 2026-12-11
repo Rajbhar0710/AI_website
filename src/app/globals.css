@@ -23,13 +23,14 @@ html {
   scroll-behavior: smooth;
   background-color: #edeceb;
   color: #2c2d2f;
+  overflow-x: clip;
 }
 
 body {
   background-color: #edeceb;
   color: #2c2d2f;
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Subtle film-grain overlay */
@@ -38,61 +39,143 @@ body {
   background-size: 20px 20px;
 }
 
-/* ADKO 3D Rotating Hero Word Prism (Creativity -> Strategy -> Content -> Creativity) */
+/* ADKO 3D Rotating Hero Word Prism (Storytelling -> Filmmaking -> World-Building -> Cinema Craft -> Storytelling) */
 @keyframes adko-word-prism {
   0%,
-  22% {
+  17% {
     transform: rotateX(0deg);
   }
-  28%,
-  50% {
+  25%,
+  42% {
     transform: rotateX(90deg);
   }
-  56%,
-  78% {
+  50%,
+  67% {
     transform: rotateX(180deg);
   }
-  84%,
-  100% {
+  75%,
+  92% {
     transform: rotateX(270deg);
+  }
+  100% {
+    transform: rotateX(360deg);
   }
 }
 
 .adko-prism {
+  --prism-z: 38px;
   transform-style: preserve-3d;
-  animation: adko-word-prism 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  transform-origin: center center;
+  animation: adko-word-prism 10s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (min-width: 640px) {
+  .adko-prism {
+    --prism-z: 48px;
+  }
+}
+
+.adko-prism-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .adko-prism-face-1 {
-  transform: rotateX(0deg) translateZ(48px);
+  transform: rotateX(0deg) translateZ(var(--prism-z));
 }
 .adko-prism-face-2 {
-  transform: rotateX(-90deg) translateZ(48px);
+  transform: rotateX(-90deg) translateZ(var(--prism-z));
 }
 .adko-prism-face-3 {
-  transform: rotateX(-180deg) translateZ(48px);
+  transform: rotateX(-180deg) translateZ(var(--prism-z));
 }
 .adko-prism-face-4 {
-  transform: rotateX(-270deg) translateZ(48px);
+  transform: rotateX(-270deg) translateZ(var(--prism-z));
 }
 
-/* ADKO 3D Skewed Hero Slider Entrance */
-@keyframes adko-hero-slider-in {
+/* Staggered Hero Content Entrance */
+@keyframes adko-fade-up {
   0% {
     opacity: 0;
-    transform: perspective(1200px) translate3d(-180px, 70px, 0) rotateX(18deg) rotateY(15deg)
-      rotateZ(-14deg) skew(6deg, 8deg);
+    transform: translateY(22px);
   }
   100% {
     opacity: 1;
-    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg)
-      skew(0deg, 0deg);
+    transform: translateY(0);
+  }
+}
+
+.adko-fade-up {
+  opacity: 0;
+  animation: adko-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ADKO 3D Skewed Hero Slider Track: glides in along the diagonal and holds the signature upward-right tilt */
+@keyframes adko-hero-slider-in {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(-140px, 60px, 0) rotateX(10deg) rotateZ(-11deg)
+      skewX(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateX(6deg) rotateZ(-4.5deg)
+      skewX(-4deg);
   }
 }
 
 .adko-hero-slider-in {
   transform-style: preserve-3d;
-  animation: adko-hero-slider-in 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: center center;
+  animation: adko-hero-slider-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (min-width: 768px) {
+  @keyframes adko-hero-slider-in {
+    0% {
+      opacity: 0;
+      transform: perspective(1400px) translate3d(-180px, 75px, 0) rotateX(12deg) rotateZ(-12deg)
+        skewX(-8deg);
+    }
+    100% {
+      opacity: 1;
+      transform: perspective(1400px) translate3d(0, 0, 0) rotateX(7deg) rotateZ(-6.5deg)
+        skewX(-5deg);
+    }
+  }
+}
+
+/* Restrained Scroll Reveal */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adko-prism,
+  .adko-fade-up,
+  .adko-hero-slider-in,
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .adko-nav-glow {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* ADKO-style infinite horizontal marquee / slider */

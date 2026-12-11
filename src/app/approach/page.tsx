@@ -20,7 +20,7 @@ export default function ApproachPage() {
           <p className="font-mono text-xs font-semibold tracking-[0.2em] text-adko-muted uppercase">
             Our Production Approach
           </p>
-          <h1 className="mt-4 font-display text-5xl uppercase leading-[0.95] tracking-tight text-adko-black sm:text-7xl">
+          <h1 className="mt-4 font-display text-4xl uppercase leading-[0.95] tracking-tight text-adko-black sm:text-6xl lg:text-7xl">
             From the first conversation to the final frame.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-adko-ink/80 sm:text-lg">

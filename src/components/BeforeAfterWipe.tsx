@@ -21,8 +21,8 @@ export default function BeforeAfterWipe() {
         </span>
       </div>
 
-      {/* Interactive 16:9 Comparison Stage */}
-      <div className="relative aspect-[16/9] w-full select-none overflow-hidden bg-adko-black">
+      {/* Interactive Comparison Stage */}
+      <div className="relative aspect-[4/3] w-full select-none overflow-hidden bg-adko-black sm:aspect-[16/9]">
         {/* RIGHT LAYER: Completed AI-Enhanced Frame */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,_rgba(255,183,3,0.24),_transparent_50%),radial-gradient(circle_at_25%_80%,_rgba(254,189,21,0.16),_transparent_55%),linear-gradient(135deg,_#1c1813_0%,_#151412_50%,_#0b0b0c_100%)]">
           <div className="film-grain absolute inset-0 opacity-60" />
@@ -49,9 +49,9 @@ export default function BeforeAfterWipe() {
             <circle cx="800" cy="180" r="95" fill="#febd15" fillOpacity="0.12" />
           </svg>
 
-          <div className="absolute right-5 bottom-5 flex items-center gap-2 rounded-full bg-adko-gold px-4 py-1.5 shadow-lg">
-            <Sparkles className="h-3.5 w-3.5 text-adko-black" />
-            <span className="font-mono text-[11px] font-bold tracking-[0.12em] text-adko-black uppercase">
+          <div className="absolute right-3 bottom-3 flex max-w-[44%] items-center gap-1.5 rounded-full bg-adko-gold px-2.5 py-1 shadow-lg sm:right-5 sm:bottom-5 sm:max-w-none sm:gap-2 sm:px-4 sm:py-1.5">
+            <Sparkles className="h-3 w-3 shrink-0 text-adko-black sm:h-3.5 sm:w-3.5" />
+            <span className="truncate font-mono text-[9px] font-bold tracking-[0.08em] text-adko-black uppercase sm:text-[11px] sm:tracking-[0.12em]">
               Completed Enhanced Frame
             </span>
           </div>
@@ -98,9 +98,9 @@ export default function BeforeAfterWipe() {
             />
           </svg>
 
-          <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-adko-white px-4 py-1.5 shadow-lg">
-            <Camera className="h-3.5 w-3.5 text-adko-black" />
-            <span className="font-mono text-[11px] font-bold tracking-[0.12em] text-adko-black uppercase">
+          <div className="absolute bottom-3 left-3 flex max-w-[44%] items-center gap-1.5 rounded-full bg-adko-white px-2.5 py-1 shadow-lg sm:bottom-5 sm:left-5 sm:max-w-none sm:gap-2 sm:px-4 sm:py-1.5">
+            <Camera className="h-3 w-3 shrink-0 text-adko-black sm:h-3.5 sm:w-3.5" />
+            <span className="truncate font-mono text-[9px] font-bold tracking-[0.08em] text-adko-black uppercase sm:text-[11px] sm:tracking-[0.12em]">
               Original Live-Action Plate
             </span>
           </div>
@@ -119,7 +119,7 @@ export default function BeforeAfterWipe() {
           className="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-adko-white shadow-xl"
           style={{ left: `${split}%` }}
         >
-          <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-adko-black bg-adko-gold text-adko-black shadow-xl">
+          <div className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-adko-black bg-adko-gold text-adko-black shadow-xl transition-transform">
             <MoveHorizontal className="h-4 w-4" />
           </div>
         </div>
@@ -131,7 +131,7 @@ export default function BeforeAfterWipe() {
           value={split}
           onChange={(e) => setSplit(Number(e.target.value))}
           aria-label="Compare live-action plate and enhanced frame"
-          className="absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0"
+          className="absolute inset-0 z-20 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
         />
       </div>
     </div>

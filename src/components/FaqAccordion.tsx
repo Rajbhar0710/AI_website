@@ -41,9 +41,9 @@ export default function FaqAccordion() {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left sm:gap-4 sm:px-6 sm:py-5"
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3 sm:gap-4">
                     <span
                       className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold ${
                         isOpen
@@ -53,7 +53,7 @@ export default function FaqAccordion() {
                     >
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <span className="font-display text-lg uppercase tracking-wide text-adko-black sm:text-2xl">
+                    <span className="font-display text-base uppercase tracking-wide text-adko-black sm:text-2xl">
                       {faq.question}
                     </span>
                   </div>
@@ -63,7 +63,7 @@ export default function FaqAccordion() {
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-adko-ink/10 px-6 pb-6 pt-4 sm:pl-[4.25rem]">
+                  <div className="border-t border-adko-ink/10 px-4 pb-5 pt-4 sm:px-6 sm:pb-6 sm:pl-[4.25rem]">
                     <p className="max-w-4xl text-sm leading-relaxed text-adko-ink/85 sm:text-base">
                       {faq.answer}
                     </p>

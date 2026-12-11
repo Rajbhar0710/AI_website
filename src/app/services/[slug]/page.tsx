@@ -6,6 +6,19 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SERVICES } from "@/data/studioContent";
 
+const SERVICE_REEL_MEDIA: Record<string, string> = {
+  "ai-enhanced-production-design": "/media/reel-feature.mp4",
+  "ai-hybrid-advertising-commercial-films": "/media/reel-commercial.mp4",
+  "ai-hybrid-films": "/media/reel-creature.mp4",
+  "ai-microdramas-vertical-series": "/media/reel-microdrama.mp4",
+  "ai-film-video-production-workflows": "/media/reel-workflow.mp4",
+  "virtual-production-digital-environments": "/media/reel-feature.mp4",
+  "ai-vfx-environment-enhancement": "/media/reel-creature.mp4",
+  "fully-ai-generated-film-production": "/media/reel-workflow.mp4",
+  "music-videos-cinematic-visual-content": "/media/reel-commercial.mp4",
+  "corporate-explainer-brand-films": "/media/reel-workflow.mp4",
+};
+
 export function generateStaticParams() {
   return SERVICES.map((svc) => ({ slug: svc.slug }));
 }
@@ -54,7 +67,7 @@ export default async function ServiceDetailPage({
 
           {/* Header Card */}
           <div
-            className={`mt-6 rounded-3xl p-8 shadow-lg sm:p-12 ${
+            className={`mt-6 rounded-3xl p-6 shadow-lg sm:p-12 ${
               service.isFlagship
                 ? "bg-adko-amber text-adko-black"
                 : "border border-adko-ink/12 bg-adko-white text-adko-black"
@@ -75,7 +88,7 @@ export default async function ServiceDetailPage({
               </span>
             </div>
 
-            <h1 className="mt-5 max-w-4xl font-display text-4xl uppercase leading-[0.98] tracking-tight sm:text-6xl">
+            <h1 className="mt-5 max-w-4xl font-display text-3xl uppercase leading-[0.98] tracking-tight sm:text-5xl lg:text-6xl">
               {service.title}
             </h1>
             <p className="mt-3 font-display text-xl uppercase tracking-wide opacity-85 sm:text-2xl">
@@ -119,6 +132,35 @@ export default async function ServiceDetailPage({
             </div>
 
             <div className="space-y-6 lg:col-span-5">
+              {/* Visual Production Reel Preview */}
+              <div className="overflow-hidden rounded-3xl border border-adko-ink/12 bg-adko-black p-5 text-adko-white shadow-lg">
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-adko-gold uppercase">
+                    Visual Example · {service.aspect}
+                  </span>
+                  <span className="font-mono text-[10px] text-adko-white/70 uppercase">
+                    Service {service.number}
+                  </span>
+                </div>
+                <div
+                  className={
+                    service.aspect === "9:16"
+                      ? "mx-auto aspect-[9/16] max-w-[230px] overflow-hidden rounded-2xl border border-adko-white/15 bg-adko-black"
+                      : "aspect-video w-full overflow-hidden rounded-2xl border border-adko-white/15 bg-adko-black"
+                  }
+                >
+                  <video
+                    src={SERVICE_REEL_MEDIA[service.slug] ?? "/media/reel-feature.mp4"}
+                    className="h-full w-full object-cover"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                  />
+                </div>
+              </div>
+
               {service.example && (
                 <div className="rounded-3xl bg-adko-dark p-8 text-adko-white">
                   <p className="font-mono text-xs font-bold tracking-[0.16em] text-adko-gold uppercase">

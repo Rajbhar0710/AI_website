@@ -90,8 +90,8 @@ export default function Footer() {
         </div>
 
         {/* ADKO SIGNATURE: Giant Edge-to-Edge Anton Wordmark */}
-        <div className="overflow-hidden border-y border-adko-black/20 py-6 text-center">
-          <p className="font-display text-[10vw] uppercase leading-[0.88] tracking-tight text-adko-black sm:text-[7.5vw]">
+        <div className="overflow-hidden border-y border-adko-black/20 py-5 text-center sm:py-6">
+          <p className="whitespace-nowrap font-display text-[8.4vw] uppercase leading-[0.88] tracking-tight text-adko-black sm:text-[7.5vw]">
             AI HYBRID FILM STUDIO
           </p>
         </div>
@@ -105,6 +105,11 @@ export default function Footer() {
             Start a Project →
           </Link>
         </div>
+
+        <p className="mt-4 text-center text-[11px] leading-relaxed text-adko-dark/75 sm:text-left">
+          All project concepts, partner workflows, and AI-assisted likeness or visual assets are
+          executed strictly with client permissions and rights-cleared materials.
+        </p>
       </div>
     </footer>
   );
