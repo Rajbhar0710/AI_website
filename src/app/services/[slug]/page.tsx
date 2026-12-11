@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Film } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SERVICES } from "@/data/studioContent";
@@ -62,7 +62,7 @@ export default async function ServiceDetailPage({
             className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-[0.14em] text-adko-muted uppercase hover:text-adko-black"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            All Services (01–10)
+            All Services
           </Link>
 
           {/* Header Card */}
@@ -73,22 +73,15 @@ export default async function ServiceDetailPage({
                 : "border border-adko-ink/12 bg-adko-white text-adko-black"
             }`}
           >
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-adko-black px-3.5 py-1 font-mono text-xs font-bold text-adko-gold">
-                SERVICE {service.number}
-              </span>
-              {service.isFlagship && (
-                <span className="rounded-full border border-adko-black/25 bg-adko-white/80 px-3.5 py-1 font-mono text-[10px] font-bold tracking-[0.14em] uppercase">
+            {service.isFlagship && (
+              <div className="mb-5 flex flex-wrap items-center gap-3">
+                <span className="rounded-full bg-adko-black px-3.5 py-1 font-mono text-xs font-bold text-adko-gold uppercase">
                   Flagship Service
                 </span>
-              )}
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium opacity-75">
-                <Film className="h-3.5 w-3.5" />
-                {service.aspect}
-              </span>
-            </div>
+              </div>
+            )}
 
-            <h1 className="mt-5 max-w-4xl font-display text-3xl uppercase leading-[0.98] tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-4xl font-display text-3xl uppercase leading-[0.98] tracking-tight sm:text-5xl lg:text-6xl">
               {service.title}
             </h1>
             <p className="mt-3 font-display text-xl uppercase tracking-wide opacity-85 sm:text-2xl">
@@ -136,10 +129,10 @@ export default async function ServiceDetailPage({
               <div className="overflow-hidden rounded-3xl border border-adko-ink/12 bg-adko-black p-5 text-adko-white shadow-lg">
                 <div className="mb-3 flex items-center justify-between">
                   <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-adko-gold uppercase">
-                    Visual Example · {service.aspect}
+                    Visual Example
                   </span>
                   <span className="font-mono text-[10px] text-adko-white/70 uppercase">
-                    Service {service.number}
+                    Production Reel
                   </span>
                 </div>
                 <div

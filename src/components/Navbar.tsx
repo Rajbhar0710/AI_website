@@ -82,7 +82,7 @@ export default function Navbar() {
                     <div className="rounded-2xl border border-adko-ink/10 bg-adko-white p-5 shadow-2xl">
                       <div className="mb-3 flex items-center justify-between border-b border-adko-ink/10 pb-2.5">
                         <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-adko-muted uppercase">
-                          Production Capabilities
+                          Services
                         </span>
                         <Link
                           href="/services"
@@ -183,11 +183,10 @@ export default function Navbar() {
                       onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
                       aria-expanded={mobileServicesOpen}
                       aria-label="Toggle services list"
-                      className="inline-flex items-center gap-1 rounded-full border border-adko-ink/15 bg-adko-bg px-3 py-1 font-mono text-[10px] font-bold tracking-[0.12em] text-adko-black uppercase"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-adko-ink/15 bg-adko-bg text-adko-black"
                     >
-                      Capabilities
                       <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                        className={`h-4 w-4 transition-transform duration-200 ${
                           mobileServicesOpen ? "rotate-180" : ""
                         }`}
                       />

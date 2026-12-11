@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Film, Smartphone } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SERVICES, SUPPORTING_CAPABILITIES } from "@/data/studioContent";
 import ScrollReveal from "@/components/ScrollReveal";
 
@@ -23,14 +23,14 @@ export default function ServicesShowcase() {
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="font-mono text-xs font-semibold tracking-[0.2em] text-adko-muted uppercase">
-                Our Services · Exact Order 01 — 10
+                Our Services
               </p>
               <h2 className="mt-3 font-display text-5xl uppercase leading-none tracking-tight text-adko-black sm:text-7xl">
                 Our Expertise.
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-adko-ink/75">
-              Hover any capability card to reveal the live production reel underneath—leading with
+              Hover any service card to reveal the live production reel underneath—leading with
               AI-enhanced production design for live-action films.
             </p>
           </div>
@@ -91,26 +91,15 @@ export default function ServicesShowcase() {
                     >
                       {/* Title Left */}
                       <div className="lg:col-span-5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-adko-black px-3 py-0.5 font-mono text-xs font-bold text-adko-gold">
-                            {service.number}
-                          </span>
-                          {isFirst && (
-                            <span className="rounded-full bg-adko-white/85 px-3 py-0.5 font-mono text-[10px] font-bold tracking-[0.12em] text-adko-black uppercase">
+                        {isFirst && (
+                          <div className="mb-2.5 flex flex-wrap items-center gap-2">
+                            <span className="rounded-full bg-adko-black px-3 py-0.5 font-mono text-[10px] font-bold tracking-[0.12em] text-adko-gold uppercase">
                               Flagship Service
                             </span>
-                          )}
-                          <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold opacity-75">
-                            {service.aspect === "9:16" ? (
-                              <Smartphone className="h-3.5 w-3.5" />
-                            ) : (
-                              <Film className="h-3.5 w-3.5" />
-                            )}
-                            {service.aspect}
-                          </span>
-                        </div>
+                          </div>
+                        )}
 
-                        <h3 className="mt-2.5 font-display text-2xl uppercase leading-[1.03] tracking-tight lg:text-[1.75rem] xl:text-[2.1rem]">
+                        <h3 className="font-display text-2xl uppercase leading-[1.03] tracking-tight lg:text-[1.75rem] xl:text-[2.1rem]">
                           {service.title}
                         </h3>
                       </div>
@@ -137,11 +126,11 @@ export default function ServicesShowcase() {
           })}
         </div>
 
-        {/* SERVICES 06 — 10 GRID */}
+        {/* SPECIALIST SERVICES GRID */}
         <div className="mt-20">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-adko-ink/10 pb-3">
             <span className="font-mono text-xs font-semibold tracking-[0.16em] text-adko-muted uppercase">
-              Specialist Production &amp; Finishing Services (06 — 10)
+              Specialist Production &amp; Finishing Services
             </span>
             <Link
               href="/services"
@@ -155,19 +144,11 @@ export default function ServicesShowcase() {
             {specialistServices.map((service) => (
               <article
                 key={service.slug}
-                id={`service-${service.number}`}
+                id={service.slug}
                 className="group flex flex-col justify-between rounded-2xl border border-adko-ink/10 bg-adko-bg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-adko-amber hover:bg-adko-sand"
               >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-adko-gold px-3 py-0.5 font-mono text-xs font-bold text-adko-black">
-                      {service.number}
-                    </span>
-                    <span className="font-mono text-[10px] font-semibold tracking-[0.12em] text-adko-muted uppercase">
-                      {service.aspect}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-display text-2xl uppercase leading-tight text-adko-black">
+                  <h3 className="font-display text-2xl uppercase leading-tight text-adko-black">
                     {service.title}
                   </h3>
                   <p className="mt-1.5 text-xs font-semibold text-adko-ink/80">

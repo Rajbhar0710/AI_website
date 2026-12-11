@@ -52,7 +52,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/services" className="hover:underline">
-                  All Services (01–10)
+                  All Services
                 </Link>
               </li>
               <li>
@@ -75,13 +75,13 @@ export default function Footer() {
 
           <div className="md:col-span-4">
             <p className="font-mono text-[11px] font-bold tracking-[0.16em] text-adko-dark uppercase">
-              Priority Capabilities
+              Priority Services
             </p>
             <ul className="mt-4 space-y-2.5 text-sm font-semibold text-adko-black">
               {SERVICES.slice(0, 5).map((svc) => (
                 <li key={svc.slug}>
                   <Link href={`/services/${svc.slug}`} className="hover:underline">
-                    {svc.number} · {svc.title}
+                    {svc.title}
                   </Link>
                 </li>
               ))}

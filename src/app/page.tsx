@@ -200,25 +200,25 @@ export default function HomePage() {
             <div className="relative flex flex-col items-center justify-center rounded-3xl border border-adko-ink/12 bg-adko-white px-6 py-16 text-center shadow-sm sm:py-20">
               <div className="pointer-events-none absolute left-6 top-6 hidden h-20 w-36 rounded-2xl bg-adko-bg p-3 text-left lg:block">
                 <span className="font-mono text-[9px] font-bold text-adko-black uppercase">
-                  01 · Plate
+                  Live Plate
                 </span>
                 <p className="mt-1 text-[10px] text-adko-muted">2.39:1 Set Extension</p>
               </div>
               <div className="pointer-events-none absolute right-6 top-6 hidden h-20 w-36 rounded-2xl bg-adko-amber/30 p-3 text-right lg:block">
                 <span className="font-mono text-[9px] font-bold text-adko-black uppercase">
-                  02 · Hybrid
+                  Hybrid
                 </span>
                 <p className="mt-1 text-[10px] text-adko-dark">Commercial Worlds</p>
               </div>
               <div className="pointer-events-none absolute bottom-6 left-6 hidden h-20 w-36 rounded-2xl bg-adko-dark p-3 text-left text-adko-white lg:block">
                 <span className="font-mono text-[9px] font-bold text-adko-gold uppercase">
-                  04 · 9:16
+                  9:16 Vertical
                 </span>
                 <p className="mt-1 text-[10px] text-adko-white/75">Vertical Series</p>
               </div>
               <div className="pointer-events-none absolute bottom-6 right-6 hidden h-20 w-36 rounded-2xl bg-adko-bg p-3 text-right lg:block">
                 <span className="font-mono text-[9px] font-bold text-adko-black uppercase">
-                  05 · Pipeline
+                  Pipeline
                 </span>
                 <p className="mt-1 text-[10px] text-adko-muted">Continuity Systems</p>
               </div>

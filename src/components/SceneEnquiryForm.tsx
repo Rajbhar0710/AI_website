@@ -171,7 +171,7 @@ export default function SceneEnquiryForm() {
               >
                 {SERVICES.map((svc) => (
                   <option key={svc.slug} value={svc.title}>
-                    {svc.number} | {svc.title}
+                    {svc.title}
                   </option>
                 ))}
               </select>
