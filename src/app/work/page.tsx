@@ -19,7 +19,7 @@ export default function WorkPage() {
         <section className="border-t border-adko-ink/10 bg-adko-white py-20">
           <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
             <p className="mb-4 font-mono text-xs font-semibold tracking-[0.2em] text-adko-muted uppercase">
-              Interactive Plate Comparison
+              Feature Film Integration Showcase
             </p>
             <BeforeAfterWipe />
           </div>

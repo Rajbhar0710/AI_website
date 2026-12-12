@@ -53,7 +53,7 @@ export default function FaqAccordion() {
                     >
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <span className="font-display text-base uppercase tracking-wide text-adko-black sm:text-2xl">
+                    <span className="font-sans text-[15px] font-bold leading-snug tracking-[-0.01em] text-adko-black sm:text-lg">
                       {faq.question}
                     </span>
                   </div>
@@ -64,7 +64,7 @@ export default function FaqAccordion() {
 
                 {isOpen && (
                   <div className="border-t border-adko-ink/10 px-4 pb-5 pt-4 sm:px-6 sm:pb-6 sm:pl-[4.25rem]">
-                    <p className="max-w-4xl text-sm leading-relaxed text-adko-ink/85 sm:text-base">
+                    <p className="max-w-4xl text-sm leading-relaxed text-adko-ink/80 sm:text-[15px]">
                       {faq.answer}
                     </p>
                   </div>

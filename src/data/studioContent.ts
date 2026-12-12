@@ -7,6 +7,7 @@ export interface ServiceItem {
   scope: string;
   description: string;
   aspect: "16:9" | "9:16";
+  vimeoId: string;
   isFlagship?: boolean;
   whatWeOffer: string[];
   example?: string;
@@ -27,12 +28,103 @@ export interface CaseStudyItem {
     | "VFX";
   format: string;
   aspect: "16:9" | "9:16";
+  vimeoId: string;
   challenge: string;
   approach: string;
   liveAction: string;
   digitalCreated: string;
   result: string;
 }
+
+export interface StudioReelItem {
+  id: string;
+  vimeoId: string;
+  title: string;
+  category: string;
+  spec: string;
+}
+
+export const STUDIO_SHOWREEL_VIMEO_ID = "1252619206";
+
+export const STUDIO_REEL_GALLERY: StudioReelItem[] = [
+  {
+    id: "reel-showreel",
+    vimeoId: "1252619206",
+    title: "Studio Master Showreel",
+    category: "Showreel",
+    spec: "Live-Action + AI-Enhanced Worlds",
+  },
+  {
+    id: "reel-01",
+    vimeoId: "1252620103",
+    title: "Live-Action Production Design",
+    category: "Feature Film Support",
+    spec: "Environment & Set Extension",
+  },
+  {
+    id: "reel-02",
+    vimeoId: "1252620150",
+    title: "Hybrid Advertising & Commercials",
+    category: "Advertising",
+    spec: "Commercial Film Integration",
+  },
+  {
+    id: "reel-03",
+    vimeoId: "1252620424",
+    title: "AI Hybrid Cinema Sequence",
+    category: "Hybrid Films",
+    spec: "Performance + Digital World",
+  },
+  {
+    id: "reel-04",
+    vimeoId: "1252620010",
+    title: "Vertical Microdrama Reel",
+    category: "Microdramas",
+    spec: "Mobile-First Episodic Story",
+  },
+  {
+    id: "reel-05",
+    vimeoId: "1252620946",
+    title: "Production Workflow Pipeline",
+    category: "Workflow",
+    spec: "Look Dev & Continuity",
+  },
+  {
+    id: "reel-06",
+    vimeoId: "1252620105",
+    title: "Virtual Production & Digital Sets",
+    category: "Virtual Production",
+    spec: "Digital Location Design",
+  },
+  {
+    id: "reel-07",
+    vimeoId: "1252620104",
+    title: "AI VFX & Environment Enhancement",
+    category: "VFX",
+    spec: "Set Extension & Compositing",
+  },
+  {
+    id: "reel-08",
+    vimeoId: "1252620752",
+    title: "Generated Cinematic Worlds",
+    category: "Fully AI-Generated",
+    spec: "Visual Storytelling Sequence",
+  },
+  {
+    id: "reel-09",
+    vimeoId: "1252621559",
+    title: "Music Video Visual Direction",
+    category: "Music Videos",
+    spec: "Performance & Visual Worlds",
+  },
+  {
+    id: "reel-10",
+    vimeoId: "1252621487",
+    title: "Brand & Product Visual Film",
+    category: "Brand Films",
+    spec: "Corporate & Explainer Cinema",
+  },
+];
 
 export interface ApproachStage {
   stage: string;
@@ -105,6 +197,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "We partner with filmmakers, directors and producers to expand the visual world of live-action films using AI-assisted creation and established film-production techniques. From vast environments and period architecture to extraordinary creatures and photoreal animals, we help design, create and integrate visual elements that serve the scene—not distract from it. Every enhancement is developed around the story, production design, camera perspective, lighting direction, lens language and atmosphere of the original footage. The aim is a cohesive cinematic image that feels as though it belongs in the film from the beginning.",
     aspect: "16:9",
+    vimeoId: "1252620103",
     isFlagship: true,
     whatWeOffer: [
       "AI-assisted creation and enhancement of large-scale environments, landscapes and locations",
@@ -139,6 +232,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "AI Hybrid Advertising combines traditional filmmaking with AI-assisted creation to produce visually ambitious campaigns. We bring together real actors, product cinematography, live-action footage, digital environments, CGI and visual effects—choosing the right method for each shot.",
     aspect: "16:9",
+    vimeoId: "1252620150",
     whatWeOffer: [
       "AI hybrid TV commercials and brand films",
       "Digital advertisements and social campaigns",
@@ -169,6 +263,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "We combine conventional filmmaking with AI-generated and digitally enhanced visual elements. Real actors, physical production and cinematography can work alongside digital locations, sets, landscapes, creatures, crowds and visual effects. The goal is to help filmmakers realise ambitious visual concepts while keeping narrative, performance and directorial intent in control.",
     aspect: "16:9",
+    vimeoId: "1252620424",
     whatWeOffer: [
       "AI hybrid feature films and short films",
       "Web series and episodic fiction",
@@ -191,6 +286,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Microdramas are compact, episodic stories designed primarily for mobile-first viewing. We develop and produce vertical fiction with strong characters, fast-moving conflict, emotional turns and compelling episode endings. AI-assisted workflows can support visual development, recurring environments and production variations.",
     aspect: "9:16",
+    vimeoId: "1252620010",
     whatWeOffer: [
       "AI-generated and AI hybrid microdrama series",
       "Vertical fiction and episodic series",
@@ -212,6 +308,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "We design and execute structured AI-assisted workflows for filmmakers, production houses, agencies and content teams. Rather than relying on one tool or one-click generation, we build a practical process around the project’s creative goals, visual style, shot requirements, continuity needs and delivery formats. The workflow can combine human-led creative decisions with the right AI image, video, audio and post-production tools.",
     aspect: "16:9",
+    vimeoId: "1252620946",
     whatWeOffer: [
       "Workflow planning for AI-assisted films, advertisements and social content",
       "Tool and model selection based on shot type, visual demands and production constraints",
@@ -243,6 +340,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Virtual production brings physical filmmaking and digital environments together. Depending on the project, the workflow may include real-time 3D environments, game engines, digital sets, green-screen production, LED stages and AI-assisted environment creation. LED-stage production is arranged as a partner-delivered capability through suitable facilities or partners.",
     aspect: "16:9",
+    vimeoId: "1252620105",
     whatWeOffer: [
       "Virtual set and environment development",
       "Digital location creation and visualisation",
@@ -265,6 +363,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "AI-assisted VFX combines generative tools with conventional visual-effects techniques to enhance footage, create visual elements and transform environments. Elements are reviewed and integrated through compositing, editing and finishing.",
     aspect: "16:9",
+    vimeoId: "1252620104",
     whatWeOffer: [
       "Environment and background enhancement",
       "Background replacement and cleanup",
@@ -287,6 +386,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "For projects suited to a predominantly generated approach, we use AI image and video workflows, creative direction, character and world development, editing and sound design to create cinematic content without conventional live-action shooting for every scene.",
     aspect: "16:9",
+    vimeoId: "1252620752",
     whatWeOffer: [
       "Fully AI-generated short films and fiction",
       "AI cinematic trailers and promotional films",
@@ -313,6 +413,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "We create distinctive music videos and artist content by combining live-action performance, AI-generated visuals, cinematic environments and creative post-production.",
     aspect: "16:9",
+    vimeoId: "1252621559",
     whatWeOffer: [
       "AI hybrid and fully AI-generated music videos",
       "Artist promotional films",
@@ -332,6 +433,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "We help organisations communicate products, services, vision and identity through professionally produced films. AI-assisted production can support visual explanations, product environments and cinematic sequences while keeping the communication clear and audience-focused.",
     aspect: "16:9",
+    vimeoId: "1252621487",
     whatWeOffer: [
       "Corporate profile and brand films",
       "Product demonstration films and explainers",
@@ -363,6 +465,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     category: "Feature Film Support",
     format: "Feature Film Sequence · 2.39:1",
     aspect: "16:9",
+    vimeoId: "1252620103",
     challenge:
       "A live-action historical scene was filmed on a controlled physical courtyard, but the script required an expansive ancient capital and distant movement beyond the walls.",
     approach:
@@ -378,6 +481,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     category: "Advertising",
     format: "Commercial Film · 16:9 & 9:16",
     aspect: "16:9",
+    vimeoId: "1252620150",
     challenge:
       "Deliver an international-scale automotive and product environment within a tight studio shoot window.",
     approach:
@@ -393,6 +497,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     category: "Microdramas",
     format: "Vertical Series · 9:16",
     aspect: "9:16",
+    vimeoId: "1252620010",
     challenge:
       "Maintain recurring nocturnal city locations and character continuity across fast-paced 90-second mobile episodes.",
     approach:
@@ -407,6 +512,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     category: "Hybrid Films",
     format: "Short Film · 2.39:1",
     aspect: "16:9",
+    vimeoId: "1252620424",
     challenge:
       "Realise an ambitious sci-fi interior and exterior planetary vista while keeping intimate human drama at the centre.",
     approach:

@@ -4,20 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import VimeoPlayer from "@/components/VimeoPlayer";
 import { SERVICES } from "@/data/studioContent";
-
-const SERVICE_REEL_MEDIA: Record<string, string> = {
-  "ai-enhanced-production-design": "/media/reel-feature.mp4",
-  "ai-hybrid-advertising-commercial-films": "/media/reel-commercial.mp4",
-  "ai-hybrid-films": "/media/reel-creature.mp4",
-  "ai-microdramas-vertical-series": "/media/reel-microdrama.mp4",
-  "ai-film-video-production-workflows": "/media/reel-workflow.mp4",
-  "virtual-production-digital-environments": "/media/reel-feature.mp4",
-  "ai-vfx-environment-enhancement": "/media/reel-creature.mp4",
-  "fully-ai-generated-film-production": "/media/reel-workflow.mp4",
-  "music-videos-cinematic-visual-content": "/media/reel-commercial.mp4",
-  "corporate-explainer-brand-films": "/media/reel-workflow.mp4",
-};
 
 export function generateStaticParams() {
   return SERVICES.map((svc) => ({ slug: svc.slug }));
@@ -135,21 +123,11 @@ export default async function ServiceDetailPage({
                     Production Reel
                   </span>
                 </div>
-                <div
-                  className={
-                    service.aspect === "9:16"
-                      ? "mx-auto aspect-[9/16] max-w-[230px] overflow-hidden rounded-2xl border border-adko-white/15 bg-adko-black"
-                      : "aspect-video w-full overflow-hidden rounded-2xl border border-adko-white/15 bg-adko-black"
-                  }
-                >
-                  <video
-                    src={SERVICE_REEL_MEDIA[service.slug] ?? "/media/reel-feature.mp4"}
-                    className="h-full w-full object-cover"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="auto"
+                <div className="h-[400px] w-full overflow-hidden rounded-2xl border border-adko-white/15 bg-adko-black sm:h-auto sm:aspect-video">
+                  <VimeoPlayer
+                    vimeoId={service.vimeoId}
+                    title={service.title}
+                    mode="facade"
                   />
                 </div>
               </div>

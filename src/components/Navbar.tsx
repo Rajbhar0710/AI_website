@@ -14,7 +14,10 @@ export default function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      const next = window.scrollY > 20;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -78,40 +81,47 @@ export default function Navbar() {
                 </Link>
 
                 {servicesOpen && (
-                  <div className="absolute left-1/2 top-full w-[760px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-4">
-                    <div className="rounded-2xl border border-adko-ink/10 bg-adko-white p-5 shadow-2xl">
-                      <div className="mb-3 flex items-center justify-between border-b border-adko-ink/10 pb-2.5">
-                        <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-adko-muted uppercase">
+                  <div className="absolute left-1/2 top-full w-[840px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-4">
+                    <div className="rounded-3xl border border-adko-ink/12 bg-adko-white p-6 shadow-2xl">
+                      <div className="mb-4 flex items-center justify-between border-b border-adko-ink/10 pb-3">
+                        <span className="font-mono text-xs font-bold tracking-[0.16em] text-adko-ink uppercase">
                           Services
                         </span>
                         <Link
                           href="/services"
                           onClick={() => setServicesOpen(false)}
-                          className="text-[11px] font-semibold tracking-wider text-adko-black underline decoration-adko-amber decoration-2 underline-offset-4"
+                          className="inline-flex items-center gap-1 text-xs font-bold tracking-wide text-adko-black underline decoration-adko-amber decoration-2 underline-offset-4 hover:text-adko-dark"
                         >
                           All Services
+                          <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
                       </div>
-                      <div className="grid grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-2 gap-3">
                         {SERVICES.map((svc) => (
                           <Link
                             key={svc.slug}
                             href={`/services/${svc.slug}`}
                             onClick={() => setServicesOpen(false)}
-                            className={`group/item flex flex-col justify-between rounded-xl border p-3 text-left transition-all hover:-translate-y-0.5 ${
+                            className={`group/item flex flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 ${
                               svc.isFlagship
-                                ? "border-adko-amber/50 bg-adko-amber/20 hover:bg-adko-amber/30"
-                                : "border-adko-ink/10 bg-adko-bg/50 hover:border-adko-ink/25 hover:bg-adko-bg"
+                                ? "border-adko-amber/60 bg-adko-amber/18 hover:border-adko-amber hover:bg-adko-amber/28 hover:shadow-sm"
+                                : "border-adko-ink/10 bg-adko-bg/55 hover:border-adko-ink/25 hover:bg-adko-white hover:shadow-sm"
                             }`}
                           >
                             <div>
-                              <div className="flex items-center justify-between gap-2">
-                                <p className="text-xs font-semibold leading-snug text-adko-black">
+                              <div className="flex items-start justify-between gap-2">
+                                <p className="font-sans text-[14px] font-bold leading-snug tracking-[-0.01em] text-adko-black">
                                   {svc.title}
                                 </p>
-                                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-adko-muted opacity-0 transition-opacity group-hover/item:opacity-100" />
+                                {svc.isFlagship ? (
+                                  <span className="shrink-0 rounded-full bg-adko-black px-2 py-0.5 font-mono text-[9px] font-bold tracking-[0.1em] text-adko-gold uppercase">
+                                    Flagship
+                                  </span>
+                                ) : (
+                                  <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-adko-muted opacity-0 transition-opacity group-hover/item:opacity-100" />
+                                )}
                               </div>
-                              <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-adko-muted">
+                              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-adko-ink/70">
                                 {svc.scope}
                               </p>
                             </div>
@@ -200,16 +210,16 @@ export default function Navbar() {
                           key={svc.slug}
                           href={`/services/${svc.slug}`}
                           onClick={() => setMobileOpen(false)}
-                          className={`flex flex-col justify-between rounded-xl border p-3 text-left transition-colors ${
+                          className={`flex flex-col justify-between rounded-xl border p-3.5 text-left transition-colors ${
                             svc.isFlagship
-                              ? "border-adko-amber/45 bg-adko-amber/20"
+                              ? "border-adko-amber/55 bg-adko-amber/20"
                               : "border-adko-ink/10 bg-adko-bg/70 hover:bg-adko-bg"
                           }`}
                         >
-                          <span className="text-xs font-semibold leading-snug text-adko-black">
+                          <span className="font-sans text-[13px] font-bold leading-snug text-adko-black">
                             {svc.title}
                           </span>
-                          <span className="mt-1 line-clamp-1 text-[11px] text-adko-muted">
+                          <span className="mt-1 line-clamp-1 text-xs text-adko-ink/70">
                             {svc.scope}
                           </span>
                         </Link>

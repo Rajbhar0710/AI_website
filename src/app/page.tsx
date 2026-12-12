@@ -60,7 +60,7 @@ export default function HomePage() {
             <ScrollReveal className="mb-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <p className="font-mono text-xs font-semibold tracking-[0.2em] text-adko-muted uppercase">
-                  Feature Film Hook · Live-Action Integration
+                  AI-Enhanced Production Design · Live-Action Integration
                 </p>
                 <h2 className="mt-3 font-display text-4xl uppercase leading-[0.98] tracking-tight text-adko-black sm:text-6xl">
                   Your story needs a world. Not every part of that world needs to be built.

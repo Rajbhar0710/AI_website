@@ -2,14 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SERVICES, SUPPORTING_CAPABILITIES } from "@/data/studioContent";
 import ScrollReveal from "@/components/ScrollReveal";
-
-const SERVICE_VIDEOS = [
-  "/media/reel-feature.mp4",
-  "/media/reel-commercial.mp4",
-  "/media/reel-creature.mp4",
-  "/media/reel-microdrama.mp4",
-  "/media/reel-workflow.mp4",
-];
+import VimeoPlayer from "@/components/VimeoPlayer";
 
 export default function ServicesShowcase() {
   const coreStackServices = SERVICES.slice(0, 5);
@@ -36,46 +29,43 @@ export default function ServicesShowcase() {
           </div>
         </ScrollReveal>
 
-        {/* ADKO EXACT SIGNATURE: Stacked 4-Layer Fan-Out Hover Cards (01 - 05) */}
+        {/* ADKO EXACT SIGNATURE: Stacked 4-Layer Fan-Out Hover Cards */}
         <div className="space-y-8">
           {coreStackServices.map((service, index) => {
-            const videoSrc = SERVICE_VIDEOS[index % SERVICE_VIDEOS.length];
             const isFirst = service.isFlagship;
 
             return (
               <ScrollReveal key={service.slug} delayMs={index * 60}>
                 <div
-                  id={`service-${service.number}`}
+                  id={service.slug}
                   className="group relative"
                   style={{ perspective: "1000px" }}
                 >
                   <Link
                     href={`/services/${service.slug}`}
-                    className="relative block transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:h-[184px] lg:group-hover:h-[372px]"
+                    className="relative block transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:h-[184px] lg:group-hover:h-[372px]"
                   >
                     {/* Layer 4 (Deepest card peeking at bottom — ADKO card.is-fourth) */}
-                    <div className="pointer-events-none absolute inset-x-6 bottom-0 z-[1] hidden h-[170px] rounded-2xl border border-adko-ink/10 bg-adko-sand transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-4 group-hover:scale-[0.97] lg:block" />
+                    <div className="pointer-events-none absolute inset-x-6 bottom-0 z-[1] hidden h-[170px] rounded-2xl border border-adko-ink/10 bg-adko-sand transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-4 group-hover:scale-[0.97] lg:block" />
 
                     {/* Layer 3 (Third card — ADKO card.is-third) */}
-                    <div className="pointer-events-none absolute inset-x-3 bottom-1 z-[2] hidden h-[175px] rounded-2xl border border-adko-ink/10 bg-adko-dark transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-2 group-hover:scale-[0.985] lg:block" />
+                    <div className="pointer-events-none absolute inset-x-3 bottom-1 z-[2] hidden h-[175px] rounded-2xl border border-adko-ink/10 bg-adko-dark transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-2 group-hover:scale-[0.985] lg:block" />
 
-                    {/* Layer 2 (Real Looping Video Card — ADKO card.is-second) */}
-                    <div className="relative z-[3] mt-3 h-[210px] overflow-hidden rounded-2xl bg-adko-black shadow-lg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:absolute lg:inset-x-0 lg:bottom-2 lg:mt-0 lg:h-[178px] lg:group-hover:h-[224px] lg:group-hover:translate-y-0">
-                      <video
-                        src={videoSrc}
-                        className="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="auto"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30" />
-                      <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-adko-white sm:left-6 sm:right-6">
-                        <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-adko-gold uppercase sm:text-[11px]">
+                    {/* Layer 2 (Vimeo Thumbnail Reel Card — ADKO card.is-second) */}
+                    <div className="relative z-[3] mt-3 h-[290px] overflow-hidden rounded-2xl bg-adko-black shadow-lg transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-[320px] lg:absolute lg:inset-x-0 lg:bottom-2 lg:mt-0 lg:h-[178px] lg:group-hover:h-[224px] lg:group-hover:translate-y-0">
+                      <div className="pointer-events-none absolute inset-0 opacity-90 transition-transform duration-700 group-hover:scale-105">
+                        <VimeoPlayer
+                          vimeoId={service.vimeoId}
+                          title={service.title}
+                          mode="poster"
+                        />
+                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+                      <div className="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-adko-white sm:bottom-4 sm:left-6 sm:right-6">
+                        <span className="line-clamp-2 font-mono text-[10px] font-semibold tracking-[0.12em] text-adko-gold uppercase sm:line-clamp-none sm:text-[11px] sm:tracking-[0.14em]">
                           {service.tagline}
                         </span>
-                        <span className="rounded-full bg-adko-white px-4 py-1.5 font-mono text-[10px] font-bold tracking-[0.12em] text-adko-black uppercase">
+                        <span className="shrink-0 rounded-full bg-adko-white px-3.5 py-1.5 font-mono text-[10px] font-bold tracking-[0.12em] text-adko-black uppercase sm:px-4">
                           {isFirst ? "DISCUSS YOUR FILM →" : "DISCOVER MORE →"}
                         </span>
                       </div>

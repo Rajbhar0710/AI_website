@@ -200,6 +200,7 @@ body {
 .animate-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marquee-scroll 30s linear infinite;
 }
 
@@ -210,6 +211,7 @@ body {
 .animate-marquee-reverse {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marquee-scroll-reverse 36s linear infinite;
 }
 

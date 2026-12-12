@@ -3,44 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Play, Film, ArrowUpRight, X } from "lucide-react";
+import VimeoPlayer from "@/components/VimeoPlayer";
+import { STUDIO_REEL_GALLERY, type StudioReelItem } from "@/data/studioContent";
 
-const HERO_SLIDER_REELS = [
-  {
-    id: "reel-1",
-    tag: "FEATURE FILM SUPPORT",
-    title: "Period Set Expansion",
-    spec: "2.39:1 ANAMORPHIC PLATE + AI WORLD",
-    videoSrc: "/media/reel-feature.mp4",
-  },
-  {
-    id: "reel-2",
-    tag: "AI HYBRID COMMERCIAL",
-    title: "Monolith Horizon TVC",
-    spec: "STUDIO PRODUCT + DIGITAL DESERT",
-    videoSrc: "/media/reel-commercial.mp4",
-  },
-  {
-    id: "reel-3",
-    tag: "CREATURES & VFX",
-    title: "Mythic Horizon Sequence",
-    spec: "LIVE PERFORMANCE + CREATURE ASSET",
-    videoSrc: "/media/reel-creature.mp4",
-  },
-  {
-    id: "reel-4",
-    tag: "VERTICAL MICRODRAMA",
-    title: "Midnight Signal Series",
-    spec: "9:16 CONTINUITY WORKFLOW",
-    videoSrc: "/media/reel-microdrama.mp4",
-  },
-  {
-    id: "reel-5",
-    tag: "PRODUCTION WORKFLOW",
-    title: "Virtual Stage Pipeline",
-    spec: "LOOK DEV + CONTINUITY SYSTEM",
-    videoSrc: "/media/reel-workflow.mp4",
-  },
-];
+const HERO_SLIDER_REELS = STUDIO_REEL_GALLERY.slice(0, 6);
 
 const PRISM_WORDS = [
   { faceClass: "adko-prism-face-1", word: "Storytelling." },
@@ -50,7 +16,7 @@ const PRISM_WORDS = [
 ];
 
 export default function HeroShowreel() {
-  const [activeReel, setActiveReel] = useState<(typeof HERO_SLIDER_REELS)[number] | null>(null);
+  const [activeReel, setActiveReel] = useState<StudioReelItem | null>(null);
 
   useEffect(() => {
     if (!activeReel) return;
@@ -185,26 +151,24 @@ export default function HeroShowreel() {
                     setActiveReel(reel);
                   }
                 }}
-                className="group relative h-[280px] w-[230px] shrink-0 cursor-pointer overflow-hidden rounded-[26px] bg-adko-black shadow-[0_24px_50px_-16px_rgba(18,18,18,0.28)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-3 hover:scale-[1.02] sm:h-[380px] sm:w-[340px] sm:rounded-[36px]"
+                className="group relative h-[350px] w-[250px] shrink-0 cursor-pointer overflow-hidden rounded-[28px] bg-adko-black shadow-xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-3 hover:scale-[1.02] sm:h-[380px] sm:w-[340px] sm:rounded-[36px]"
               >
-                {/* Clean Autoplaying Muted Looping Video (uncluttered at rest on desktop like ADKO; subtle tap cue on mobile) */}
-                <video
-                  src={reel.videoSrc}
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                />
+                {/* Vimeo Poster Reel (zero iframe lag in marquee; click opens full Vimeo modal) */}
+                <div className="pointer-events-none absolute inset-0 transition-transform duration-700 group-hover:scale-105">
+                  <VimeoPlayer
+                    vimeoId={reel.vimeoId}
+                    title={reel.title}
+                    mode="poster"
+                  />
+                </div>
 
                 {/* Subtle Bottom Scrim + Hover-Reveal Details on Desktop / Tap Cue on Mobile */}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100" />
 
-                <div className="relative z-10 flex h-full flex-col justify-between p-4 opacity-100 transition-all duration-300 sm:p-6 sm:opacity-0 sm:group-hover:opacity-100">
+                <div className="relative z-10 flex h-full flex-col justify-between p-4 opacity-100 transition-opacity duration-300 sm:p-6 sm:opacity-0 sm:group-hover:opacity-100">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="hidden rounded-full bg-adko-black/75 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-adko-gold uppercase backdrop-blur-md sm:inline-block">
-                      {reel.tag}
+                    <span className="hidden rounded-full bg-adko-black/85 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-adko-gold uppercase sm:inline-block">
+                      {reel.category}
                     </span>
                     <span className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-adko-white/90 text-adko-black shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:bg-adko-gold sm:h-10 sm:w-10">
                       <Play className="h-3.5 w-3.5 fill-current sm:h-4 sm:w-4" />
@@ -240,7 +204,7 @@ export default function HeroShowreel() {
       {/* Interactive Video Modal */}
       {activeReel && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-adko-black/85 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-adko-black/90 p-2.5 backdrop-blur-md sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-label={activeReel.title}
@@ -248,12 +212,12 @@ export default function HeroShowreel() {
             if (e.target === e.currentTarget) setActiveReel(null);
           }}
         >
-          <div className="relative w-full max-w-4xl overflow-hidden rounded-3xl bg-adko-black shadow-2xl">
-            <div className="flex items-center justify-between border-b border-adko-white/10 px-6 py-4">
-              <div className="flex items-center gap-3">
-                <Film className="h-4 w-4 text-adko-gold" />
-                <span className="font-mono text-xs tracking-[0.15em] text-adko-gold uppercase">
-                  {activeReel.tag} — {activeReel.title}
+          <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-adko-black shadow-2xl sm:rounded-3xl">
+            <div className="flex items-center justify-between gap-3 border-b border-adko-white/10 px-4 py-3 sm:px-6 sm:py-4">
+              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                <Film className="h-4 w-4 shrink-0 text-adko-gold" />
+                <span className="truncate font-mono text-[11px] tracking-[0.12em] text-adko-gold uppercase sm:text-xs sm:tracking-[0.15em]">
+                  {activeReel.category} — {activeReel.title}
                 </span>
               </div>
               <button
@@ -265,14 +229,12 @@ export default function HeroShowreel() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="aspect-video w-full bg-adko-black">
-              <video
-                src={activeReel.videoSrc}
-                className="h-full w-full object-cover"
-                controls
-                autoPlay
-                loop
-                playsInline
+            <div className="h-[70vh] max-h-[600px] w-full bg-adko-black sm:h-auto sm:aspect-video sm:max-h-none">
+              <VimeoPlayer
+                vimeoId={activeReel.vimeoId}
+                title={activeReel.title}
+                mode="iframe"
+                autoplay
               />
             </div>
           </div>
